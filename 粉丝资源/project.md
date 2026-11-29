@@ -216,3 +216,12 @@
 ## 2026-11-08 · v0.9.1 网盘拦截提示与失效链接修复
 - 针对 05（Hermes）与 07（DSH）夸克网盘外链被平台风控拦截的问题，标注 status 状态并在详情页增设提示，更新 01 Giffgaff 失效外链。
 - 对应标签：`content/fan-resources/v0.9.1`。
+
+## 2026-11-29 · v0.9.2 DSH 迁移包重新补档
+
+- 用户提供 `/Users/sun/Desktop/DSH插件迁移包.zip`，ZIP 完整性检查通过；上传原件 31,337 字节，SHA-256：`d6c7ffa930db4fb367297a9a2c69686a3279f6cf7f7cdd05ac9142491be24e4e`。
+- 上传成功后创建公开永久分享：`https://pan.quark.cn/s/8b29520fdab1`。夸克返回文件 FID `acdd6d2c7c1d4a1da75a28db617ca170`。
+- 资源 07 详情页改为 ZIP 文件名，说明外层 ZIP 解压后包含可直接交给 Agent 的 `dsh-plugin-kit/` 目录和内层 tar.gz；复制指令同步为 `dsh-plugin-kit/AGENT.md`。资源列表移除“网盘补档中”状态，并刷新摘要与分享链接。
+- QA：ZIP 完整性检查通过；浏览器打开新分享页，确认显示 `DSH插件迁移包.zip`、30.6 KB、永久有效；上传和公开永久分享创建成功。Pages 工作流负责发布门禁与线上回读。
+- 标签：`content/fan-resources/v0.9.2`。
+- 当前源文件 SHA-256：`resources.json` `ff476b0799030902f207e5ba5b7ee8b65c622eba9f67cbe22dcfbe3ec4e8a7e9`；`资源/DSH插件迁移包/index.html` `7abb63f4cd737f059e3009880e95823513e288270a52d55cc84b0c835961578c`。

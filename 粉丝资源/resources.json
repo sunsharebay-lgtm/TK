@@ -54,9 +54,8 @@
       "id": "dsh-plugin-migration-kit",
       "date": "2026-10-27",
       "title": "DSH 插件迁移包",
-      "summary": "16 个插件的迁移清单与安装工具（网盘链接风控补档中，内附免网盘纯文本说明）",
-      "detailUrl": "./资源/DSH插件迁移包/",
-      "status": "网盘补档中"
+      "summary": "16 个插件的迁移清单与安装工具；ZIP 内含可直接交给 Agent 的目录及 tar.gz 包，解压后让 Agent 读取 dsh-plugin-kit/AGENT.md 并执行 6 步迁移",
+      "detailUrl": "./资源/DSH插件迁移包/"
     }
   ]
 }
