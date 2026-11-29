@@ -225,3 +225,4 @@
 - QA：ZIP 完整性检查通过；浏览器打开新分享页，确认显示 `DSH插件迁移包.zip`、30.6 KB、永久有效；上传和公开永久分享创建成功。Pages 工作流负责发布门禁与线上回读。
 - 标签：`content/fan-resources/v0.9.2`。
 - 当前源文件 SHA-256：`resources.json` `ff476b0799030902f207e5ba5b7ee8b65c622eba9f67cbe22dcfbe3ec4e8a7e9`；`资源/DSH插件迁移包/index.html` `7abb63f4cd737f059e3009880e95823513e288270a52d55cc84b0c835961578c`。
+- 发布验收：提交 `b7795bb8004662326c34704f890c483d4d8771d8` 与标签已推送；[Actions 46260029697](https://github.com/sunsharebay-lgtm/TK/actions/runs/46260029697) 成功。自动发布验收通过；带 cache-busting 参数的浏览器回读确认新 ZIP 文件名、新链接生效且旧链接已从详情页移除。
