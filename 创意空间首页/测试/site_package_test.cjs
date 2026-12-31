@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { requiredPages, requiredScripts, dataPaths, extractHtml, localUrl, validateScript, validateData } = require('./site-validation.cjs');
+const { requiredPages, requiredScripts, dataPaths, extractHtml, isExternalRedirect, localUrl, validateScript, validateData } = require('./site-validation.cjs');
 const root = path.resolve(__dirname, '../..');
 assert.ok(process.argv.length <= 3, 'Usage: node site_package_test.cjs [package-directory]');
 // Optional directory is resolved from cwd; validation never builds or writes it.
@@ -62,7 +62,7 @@ for (const file of htmlFiles) {
   const pageUrl = new URL(path.relative(site, file).split(path.sep).map(encodeURIComponent).join('/'), base);
   const parent = parsed.baseHref === null ? pageUrl : localUrl(parsed.baseHref, pageUrl, base);
   for (const reference of parsed.references) referenceFile(reference, parent);
-  for (const target of parsed.redirects) referenceFile(target, parent, { strict: true });
+  for (const target of parsed.redirects) if (!isExternalRedirect(target, parent, base)) referenceFile(target, parent, { strict: true });
   for (const script of parsed.scripts) {
     if (script.src !== null) checkScript(referenceFile(script.src, parent, { strict: true }), script.kind);
     else validateScript(script.code, { kind: script.kind, filename: path.relative(site, file) + '#inline', inline: true });

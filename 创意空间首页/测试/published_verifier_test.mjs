@@ -109,6 +109,15 @@ test('属性倒序的 meta 仍必须检查跳转目标', async () => {
   mustFail(await verify({ mutate: files => files.set('index.html', html('', '<META content="0; URL=missing.html" HTTP-EQUIV = refresh>')) }), 'missing.html', 'HTTP 404');
 });
 
+test('meta 跳转到站外迁移地址不按站内文件验收', async () => {
+  const mutate = files => files.set('墨水屏小站/index.html', html('', '<meta http-equiv="refresh" content="0;url=https://sunsharebay-lgtm.github.io/idle-screen/">'));
+  const r = await verify({ mutate }); assert.equal(r.code, 0, r.output);
+  const files = createSite(); mutate(files); assert.match(checkPackage(files), /发布包检查通过/);
+  const sameOrigin = createSite();
+  sameOrigin.set('墨水屏小站/index.html', html('', '<meta http-equiv="refresh" content="0;url=https://creative-space.test/idle-screen/">'));
+  assert.match(checkPackage(sameOrigin), /发布包检查通过/);
+});
+
 test('src 的大小写、空白和无引号写法仍必须检查脚本', async () => {
   mustFail(await verify({ mutate: files => files.set('超级玛丽/index.html', html('<SCRIPT SRC = missing.js></SCRIPT>')) }), 'missing.js', 'HTTP 404');
 });

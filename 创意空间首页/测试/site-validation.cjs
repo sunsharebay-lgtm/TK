@@ -131,6 +131,15 @@ function extractHtml(html) {
   return result;
 }
 
+function isExternalRedirect(reference, parent, base) {
+  // A migrated page may meta-refresh to its new home outside this deployment:
+  // an absolute http(s) URL beyond the base scope is not a local file/page to
+  // verify. Relative targets stay strictly local, so an escaping ../ still fails.
+  if (!/^(?:https?:)?\/\//i.test(reference.trim())) return false;
+  const url = new URL(reference, parent);
+  return !(url.origin === base.origin && url.pathname.startsWith(base.pathname));
+}
+
 function localUrl(reference, parent, base) {
   const url = new URL(reference, parent);
   assert.ok(url.origin === base.origin && url.pathname.startsWith(base.pathname), '[URL_SCOPE] 站内链接不得跳出部署目录：' + url.href);
@@ -180,4 +189,4 @@ function validateData(name, text, { expectedCommit = '', expectedResourceId = ''
   return data;
 }
 
-module.exports = { requiredPages, requiredScripts, dataPaths, extractHtml, localUrl, validateScript, validateData };
+module.exports = { requiredPages, requiredScripts, dataPaths, extractHtml, isExternalRedirect, localUrl, validateScript, validateData };

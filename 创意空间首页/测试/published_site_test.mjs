@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import validation from './site-validation.cjs';
 
-const { requiredPages, requiredScripts, dataPaths, extractHtml, localUrl: resolveLocal, validateScript, validateData } = validation;
+const { requiredPages, requiredScripts, dataPaths, extractHtml, isExternalRedirect, localUrl: resolveLocal, validateScript, validateData } = validation;
 const [, , rawBaseUrl, expectedCommit = '', expectedResourceId = '', expectedDetailPath = ''] = process.argv;
 if (!rawBaseUrl) throw new Error('Usage: node published_site_test.mjs <page-url> [expected-commit] [expected-resource-id] [detail-path]');
 
@@ -98,7 +98,7 @@ async function visitPage(reference, depth = 0, chain = []) {
     pages.add(response.url.href);
     const parsed = response.value;
     const documentBase = parsed.baseHref === null ? response.url : localUrl(parsed.baseHref, response.url);
-    for (const target of parsed.redirects) await visitPage(localUrl(target, documentBase), depth + 1, [...chain, url.href, response.url.href]);
+    for (const target of parsed.redirects) if (!isExternalRedirect(target, documentBase, baseUrl)) await visitPage(localUrl(target, documentBase), depth + 1, [...chain, url.href, response.url.href]);
     for (const script of parsed.scripts) {
       try {
         if (script.src !== null) await visitScript(script.src, script.kind, documentBase);
