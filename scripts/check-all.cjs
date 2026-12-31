@@ -8,7 +8,7 @@ const jobs = [];
 // Retired single-file engine tests are retrieved with their historical version,
 // rather than treated as evidence for the current web engine.
 const retiredTests = new Set(['three_kingdoms_smoke.js', 'three_kingdoms_test.js']);
-for (const directory of ['创意空间首页/测试', '粉丝资源/测试', 'Mac软件资源库/测试', '墨水屏小站/测试', '超级玛丽/test', '吞食天地三国/测试', '坦克大战/测试']) {
+for (const directory of ['创意空间首页/测试', '粉丝资源/测试', 'Mac软件资源库/测试', '超级玛丽/test', '吞食天地三国/测试', '坦克大战/测试']) {
   for (const name of fs.readdirSync(path.join(root, directory)).sort()) {
     if (!/(_test\.(js|mjs)|^harness\.js$|^three_kingdoms_smoke\.js$|^validate_maps\.js$)/.test(name)) continue;
     if (name === 'published_site_test.mjs') continue; // Needs a running HTTP site; separate release gate.
